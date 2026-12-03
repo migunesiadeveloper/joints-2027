@@ -53,52 +53,67 @@
     return { state: "open", price: price, ends: end };
   }
 
-  function cardHtml(item, gi, ti) {
+  function cardHtml(item, group, gi, ti) {
     var r = resolve(item);
     var t = tickets[item.code];
     var desc = t && !t.missing && t.description ? String(t.description).trim() : "";
-    var note = desc || item.note || "";
+
+    var status;
+    if (r.state === "soldout") status = '<span class="tag tag--off">Sold out</span>';
+    else if (r.state === "closed") status = '<span class="tag tag--off">Closed</span>';
+    else if (r.state === "soon") status = '<span class="tag tag--off">Opens ' + esc(fmtDate(r.opens)) + "</span>";
+    else if (item.note) status = '<span class="tag tag--note">' + esc(item.note) + "</span>";
+    else status = '<span class="tag tag--note">Available now</span>';
 
     var action;
     if (r.state === "open") {
-      action = '<button class="btn btn-primary btn-block" type="button" data-register="' + gi + "." + ti + '">Register</button>';
+      action = '<button class="btn btn-primary btn-block" type="button" data-register="' + gi + "." + ti + '">Register <span aria-hidden="true">&rarr;</span></button>';
     } else if (r.state === "loading") {
       action = '<button class="btn btn-primary btn-block" type="button" disabled>Loading…</button>';
     } else {
-      var label = r.state === "soldout" ? "Sold out"
-        : r.state === "soon" ? "Opens " + fmtDate(r.opens)
-        : "Registration closed";
-      action = '<button class="btn btn-muted btn-block" type="button" disabled>' + esc(label) + "</button>";
+      action = '<button class="btn btn-muted btn-block" type="button" disabled>Not available</button>';
     }
 
     return (
-      '<article class="ticket-card' + (r.state === "open" || r.state === "loading" ? "" : " is-off") + '">' +
-        '<div class="ticket-top">' +
-          '<h4 class="ticket-title">' + esc(item.title) + "</h4>" +
-          (item.audience ? '<p class="ticket-audience">' + esc(item.audience) + "</p>" : "") +
-          (note ? '<p class="ticket-note">' + esc(note) + "</p>" : "") +
-        "</div>" +
-        '<div class="ticket-bottom">' +
-          '<p class="ticket-price">' + money(r.price) + "</p>" +
-          (r.state === "open" && r.ends ? '<p class="ticket-until">Until ' + esc(fmtDate(r.ends)) + "</p>" : "") +
-          action +
-        "</div>" +
+      '<article class="card' + (r.state === "open" || r.state === "loading" ? "" : " is-off") + '">' +
+        '<div class="card-tags"><span class="tag tag--group">' + esc(group.name) + "</span>" + status + "</div>" +
+        '<h3 class="card-title">' + esc(item.title) + "</h3>" +
+        (item.audience ? '<p class="card-audience">' + esc(item.audience) + "</p>" : "") +
+        (desc ? '<p class="card-desc">' + esc(desc) + "</p>" : "") +
+        '<p class="card-price">' + money(r.price) + "</p>" +
+        action +
       "</article>"
     );
   }
 
   function render() {
-    $("[data-groups]").innerHTML = C.groups.map(function (g, gi) {
-      return (
-        '<div class="ticket-group">' +
-          '<h3 class="group-title">' + esc(g.name) + "</h3>" +
-          '<div class="ticket-grid ticket-grid--' + g.tickets.length + '">' +
-            g.tickets.map(function (item, ti) { return cardHtml(item, gi, ti); }).join("") +
-          "</div>" +
-        "</div>"
-      );
-    }).join("");
+    var html = "";
+    C.groups.forEach(function (g, gi) {
+      g.tickets.forEach(function (item, ti) { html += cardHtml(item, g, gi, ti); });
+    });
+    $("[data-cards]").innerHTML = html;
     $("[data-api-note]").hidden = !(loaded && apiFailed);
+  }
+
+  /* ---------- countdown to the event ---------- */
+  var cdTarget = Date.parse(C.EVENT_START);
+  var cdEl = $("[data-countdown]");
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function tick() {
+    var left = Math.max(0, Math.floor((cdTarget - Date.now()) / 1000));
+    if (!left) {
+      cdEl.hidden = true;
+      return false;
+    }
+    $('[data-cd="d"]').textContent = pad(Math.floor(left / 86400));
+    $('[data-cd="h"]').textContent = pad(Math.floor(left % 86400 / 3600));
+    $('[data-cd="m"]').textContent = pad(Math.floor(left % 3600 / 60));
+    $('[data-cd="s"]').textContent = pad(left % 60);
+    return true;
+  }
+  if (isNaN(cdTarget)) cdEl.hidden = true;
+  else if (tick()) {
+    var cdTimer = setInterval(function () { if (!tick()) clearInterval(cdTimer); }, 1000);
   }
 
   var codes = [];

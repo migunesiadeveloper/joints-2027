@@ -20,6 +20,9 @@
     API_BASE: "https://api.migunesia-ticket.com/api/v1/",
     EVENT_CODE: "PbxPiP5GaYBV", // event 41
 
+    // Countdown target (event day 1, 07:00 WIB).
+    EVENT_START: "2027-04-09T07:00:00+07:00",
+
     groups: [
       {
         id: "workshop",

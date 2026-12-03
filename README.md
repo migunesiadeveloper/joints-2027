@@ -6,11 +6,15 @@ Situs statis murni: **HTML, CSS, JS saja**, tanpa build dan tanpa framework. War
 
 ## Isi halaman
 
-- Hero: nama event, tanggal, lokasi (+ link peta).
-- Kartu tiket per kelompok (Workshop, Symposium). Harga, periode jual, habis/tutup diambil **langsung dari API** per kode tiket (`GET /api/v1/tickets/{code}`), jadi ubah di dashboard, bukan di sini.
+Satu layar saja (format seperti ticket.igx.co.id), hanya bahasa Inggris:
+
+- Bar atas: logo + nama event + kota/tanggal.
+- Tengah: badge lokasi/tanggal, judul, hitung mundur ke hari pertama (`EVENT_START` di `js/config.js`, hilang sendiri sesudah lewat), lalu deretan kartu tiket.
+- Kartu tiket: harga, periode jual, habis/tutup diambil **langsung dari API** per kode tiket (`GET /api/v1/tickets/{code}`), jadi ubah di dashboard, bukan di sini.
 - Tombol **Register** membuka embed tiket tersebut di jendela **penuh satu layar** (desktop dan mobile):
   `https://embed.migunesia-ticket.com/?event=PbxPiP5GaYBV&type=app_2&ticket={code}`
 - Menutup jendela (tombol ×, Esc, tombol back Android) selalu **minta konfirmasi dulu**; refresh/tutup tab juga diperingatkan browser.
+- Footer satu baris: alamat, link peta, Migunesia Ticket.
 
 ## Struktur
 
