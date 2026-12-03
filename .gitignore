@@ -1,0 +1,7 @@
+.DS_Store
+
+# materi mentah dari panitia
+/_materi/
+
+# hasil build command Cloudflare Pages
+/dist/

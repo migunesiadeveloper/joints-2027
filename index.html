@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>2nd JOINTS 2027 · Registration</title>
+  <meta name="description" content="Registration for the 2nd JOINTS 2027 – Jakarta Orthopaedic Innovative Training and Symposium, Jakarta, 9–10 April 2027.">
+  <meta name="theme-color" content="#E85A22">
+  <meta property="og:title" content="2nd JOINTS 2027 · Registration">
+  <meta property="og:description" content="Jakarta Orthopaedic Innovative Training and Symposium · Jakarta, 9–10 April 2027.">
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://api.migunesia-ticket.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" aria-label="2nd JOINTS 2027">
+      <img src="assets/img/logo.png" width="800" height="294" alt="2nd JOINTS – Jakarta Orthopaedic Innovative Training and Symposium">
+    </a>
+    <a class="btn btn-primary btn-sm" href="#tickets">Register</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-ribbon" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <p class="kicker">2nd JOINTS 2027</p>
+      <h1>Jakarta Orthopaedic Innovative Training and&nbsp;Symposium</h1>
+      <ul class="hero-facts">
+        <li>
+          <span class="fact-label">Date</span>
+          <span class="fact-value">9–10 April 2027</span>
+        </li>
+        <li>
+          <span class="fact-label">Venue</span>
+          <span class="fact-value">Jl. H. R. Rasuna Said Blok C No.22A, Setiabudi, South Jakarta
+            <a class="map-link" href="https://share.google/1xDOAt73nLJkD50Oy" target="_blank" rel="noopener">Open map</a></span>
+        </li>
+      </ul>
+      <a class="btn btn-primary" href="#tickets">Choose your ticket</a>
+    </div>
+  </section>
+
+  <section class="tickets" id="tickets" aria-labelledby="tickets-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">Registration</p>
+        <h2 id="tickets-title">Tickets</h2>
+        <p class="section-sub">Prices in Indonesian Rupiah (IDR). Each registration is for one participant.</p>
+      </header>
+
+      <div data-groups></div>
+      <p class="api-note" data-api-note hidden>Live prices could not be loaded. The registration form shows the final price.</p>
+    </div>
+  </section>
+
+  <section class="steps" aria-labelledby="steps-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker">How it works</p>
+        <h2 id="steps-title">Registration in three steps</h2>
+      </header>
+      <ol class="step-list">
+        <li>
+          <span class="step-no">1</span>
+          <h3>Choose a ticket</h3>
+          <p>Click <b>Register</b> on your ticket and fill in the participant form.</p>
+        </li>
+        <li>
+          <span class="step-no">2</span>
+          <h3>Transfer &amp; upload</h3>
+          <p>Pay by bank transfer to the account shown, then upload your proof of transfer.</p>
+        </li>
+        <li>
+          <span class="step-no">3</span>
+          <h3>Get confirmed</h3>
+          <p>Your confirmation email arrives after the payment is validated (1–2 business days).</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p>© 2027 2nd JOINTS · Jakarta Orthopaedic Innovative Training and Symposium</p>
+    <p class="powered">Ticketing by <a href="https://migunesia-ticket.com" target="_blank" rel="noopener">Migunesia Ticket</a></p>
+  </div>
+</footer>
+
+<!-- registration window: loads the Migunesia embed for one ticket, full screen -->
+<dialog class="reg-dialog" id="reg-dialog" aria-labelledby="reg-dialog-title">
+  <div class="reg-dialog-head">
+    <p id="reg-dialog-title">Registration</p>
+    <button class="reg-close" type="button" data-close aria-label="Close">×</button>
+  </div>
+  <div class="reg-dialog-body" data-reg-body></div>
+
+  <div class="reg-confirm" data-reg-confirm hidden role="alertdialog" aria-modal="true" aria-labelledby="reg-confirm-title" aria-describedby="reg-confirm-desc">
+    <div class="reg-confirm-box">
+      <p class="reg-confirm-title" id="reg-confirm-title">Close the registration form?</p>
+      <p id="reg-confirm-desc">Anything you have filled in will be lost. If you have already placed an order or uploaded your proof of transfer, please check your email before registering again, so you are not charged twice.</p>
+      <div class="reg-confirm-actions">
+        <button class="btn btn-primary" type="button" data-confirm-stay>Continue registration</button>
+        <button class="btn btn-ghost" type="button" data-confirm-close>Yes, close</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
