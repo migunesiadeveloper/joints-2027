@@ -80,7 +80,7 @@
         '<h3 class="card-title">' + esc(item.title) + "</h3>" +
         (item.audience ? '<p class="card-audience">' + esc(item.audience) + "</p>" : "") +
         (desc ? '<p class="card-desc">' + esc(desc) + "</p>" : "") +
-        '<p class="card-price">' + money(r.price) + "</p>" +
+        '<p class="card-price">' + (item.priceLabel ? esc(item.priceLabel) : money(r.price)) + "</p>" +
         action +
       "</article>"
     );
